@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TasteSpot | Restaurant &amp; Food Showcase</title>
+<meta name="claude:search" content="TasteSpot is a food discovery site where diners browse and upvote restaurants' signature dishes and restaurants list themselves or buy sponsored and verified spots. It has a brown and gold look, search, category filters, an advertise page with plans, and privacy and contact sections. Similar to a local restaurant directory or food showcase." />
+<style>
+:root{--gold:#e6c36a;--pale:#f3e3b3;--glow:rgba(230,195,106,.45);--ink:#2a190e;--brown:#24150c;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{color:var(--pale);line-height:1.6;background:radial-gradient(circle at 15% 0%,rgba(230,195,106,.28),transparent 40%),radial-gradient(circle at 90% 100%,rgba(230,195,106,.22),transparent 45%),linear-gradient(160deg,#3b2416,#24150c 70%);background-attachment:fixed;background-color:#24150c}
+.container{width:90%;max-width:1200px;margin:0 auto}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.navbar{background:#2a190e;border-bottom:1px solid rgba(230,195,106,.35);box-shadow:0 4px 20px rgba(230,195,106,.15);position:sticky;top:env(safe-area-inset-top,0px);z-index:100;padding:1rem 0}
+.nav-content{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.logo{font-size:1.6rem;font-weight:800;color:var(--pale);text-decoration:none}
+.logo span{color:var(--gold);text-shadow:0 0 12px var(--glow)}
+nav a{margin:0 .8rem;text-decoration:none;color:var(--pale);font-weight:500}
+nav a:hover{color:var(--gold)}
+.btn{background:linear-gradient(135deg,#f3d98a,#d4a73c);color:var(--ink);border:none;padding:.65rem 1.2rem;border-radius:6px;font-weight:700;cursor:pointer;box-shadow:0 0 14px var(--glow);text-decoration:none;display:inline-block;font-size:.95rem}
+.btn:hover{box-shadow:0 0 22px rgba(230,195,106,.7)}
+.btn.ghost{background:transparent;color:var(--pale);border:1px solid rgba(230,195,106,.5);box-shadow:none}
+.hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),linear-gradient(135deg,#6b3f1d,#1d1e22);text-align:center;padding:5rem 1rem}
+.hero h1{font-size:2.6rem;margin-bottom:1rem;color:#fff}
+.hero p{max-width:650px;margin:0 auto 2rem;font-size:1.1rem;opacity:.92}
+.hero input{width:100%;max-width:500px;padding:.9rem 1.2rem;border-radius:30px;border:none;font-size:1rem}
+.section-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:2.5rem 0 1.5rem;gap:1rem}
+.section-header h2,h2.t{color:var(--gold);text-shadow:0 0 14px var(--glow)}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap}
+.filter-btn{padding:.5rem 1rem;background:transparent;color:var(--pale);border:1px solid rgba(230,195,106,.5);border-radius:20px;cursor:pointer;font-weight:500}
+.filter-btn.active,.filter-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.8rem;margin-bottom:3rem}
+.card{background:#fffaf0;color:var(--ink);border:1px solid rgba(230,195,106,.4);border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;flex-direction:column;position:relative}
+.card.sponsored{border:2px solid var(--gold);box-shadow:0 0 25px var(--glow),0 8px 24px rgba(0,0,0,.4)}
+.ribbon{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--gold);font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:4px}
+.card-img{width:100%;height:200px;object-fit:cover;background:#eee;display:block}
+.card-body{padding:1.2rem;flex:1;display:flex;flex-direction:column}
+.card-meta{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:#6b5a48;margin-bottom:.4rem;gap:.5rem}
+.badge{background:#f6e7bd;color:#7a4a12;padding:.2rem .6rem;border-radius:12px;font-weight:600;white-space:nowrap}
+.verified{color:#1a7f4b;font-weight:700;font-size:.8rem}
+.card-title{font-size:1.25rem;margin-bottom:.4rem}
+.card-desc{color:#6b5a48;font-size:.92rem;margin-bottom:.8rem;flex:1}
+.addr{font-size:.85rem;color:#6b5a48;margin-bottom:.8rem}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.actions a{font-size:.85rem;padding:.4rem .8rem;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid #d4a73c;color:#7a4a12;background:#fff}
+.actions a.wa{background:#1a7f4b;border-color:#1a7f4b;color:#fff}
+.card-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:.8rem}
+.price{font-weight:700;font-size:1.1rem;color:#7a4a12}
+.upvote-btn{background:#f8f9fa;border:1px solid #ddd;padding:.4rem .8rem;border-radius:6px;cursor:pointer;font-weight:600;color:var(--ink)}
+.upvote-btn.voted{background:#f6e7bd;border-color:#d4a73c;color:#7a4a12}
+.empty{color:var(--pale)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin:1.5rem 0}
+.plan{background:rgba(255,250,240,.06);border:1px solid rgba(230,195,106,.4);border-radius:12px;padding:1.4rem;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--gold);box-shadow:0 0 22px var(--glow)}
+.plan h3{color:var(--gold)}
+.plan .p{font-size:1.6rem;font-weight:800;margin:.4rem 0}
+.plan ul{margin:.6rem 0 1.2rem 1.1rem;flex:1}
+.panel{padding:2rem 0;border-top:1px solid rgba(230,195,106,.25)}
+.panel p,.panel li{max-width:75ch;margin-bottom:.7rem}
+.panel ul{margin-left:1.2rem}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);justify-content:center;align-items:center;z-index:200;padding:1rem}
+.modal-overlay.active{display:flex}
+.modal{background:#fffaf0;color:#000;border:1px solid rgba(230,195,106,.5);box-shadow:0 0 30px rgba(230,195,106,.35);width:100%;max-width:480px;border-radius:12px;padding:1.5rem;max-height:95vh;overflow-y:auto}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.close-btn{background:none;border:none;font-size:1.6rem;cursor:pointer;color:#000}
+form label{display:block;font-weight:600;margin:.7rem 0 .3rem;font-size:.9rem;color:#000}
+form input,form select,form textarea{width:100%;padding:.65rem;border:1px solid #d9c49a;border-radius:6px;font-size:.95rem;background:#fff;color:#000}
+.hint{font-size:.8rem;color:#555;margin-top:.8rem}
+.full{width:100%;margin-top:1.2rem}
+.stats table{width:100%;border-collapse:collapse;color:#000}
+.stats td,.stats th{text-align:left;padding:.4rem;border-bottom:1px solid #ddd;font-size:.9rem}
+footer{background:#1a0f08;border-top:1px solid rgba(230,195,106,.35);text-align:center;padding:1.5rem 0}
+footer button{background:none;border:none;color:var(--pale);opacity:.6;cursor:pointer;margin-top:.5rem;text-decoration:underline}
+@media(max-width:600px){nav{display:none}.hero h1{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="navbar"><div class="container nav-content">
+  <a href="#" class="logo">Taste<span>Spot</span></a>
+  <nav><a href="#featured">Dishes</a><a href="#advertise">Advertise</a><a href="#contact">Contact</a></nav>
+  <button id="openModalBtn" class="btn">+ List your restaurant</button>
+</div></header>
+
+<section class="hero"><div class="container">
+  <h1>Discover and showcase trending local food</h1>
+  <p>A platform where great kitchens rise to the top. Explore signature dishes, upvote your favorites, or put your own restaurant in front of hungry diners.</p>
+  <input type="text" id="searchInput" placeholder="Search dishes, cuisines, or restaurants..." aria-label="Search" />
+</div></section>
+
+<main class="container" id="featured">
+  <div class="section-header">
+    <h2>Popular food showcase</h2>
+    <div class="filters" id="filterButtons">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="Local">Local</button>
+      <button class="filter-btn" data-category="Grills">Grills &amp; BBQ</button>
+      <button class="filter-btn" data-category="Burgers">Burgers</button>
+      <button class="filter-btn" data-category="Seafood">Seafood</button>
+    </div>
+  </div>
+  <div class="food-grid" id="foodGrid"></div>
+
+  <section class="panel" id="advertise">
+    <h2 class="t">Advertise your restaurant</h2>
+    <p>Put your signature dish in front of people who are deciding where to eat. Pick a plan, then message us on WhatsApp and we will set you up.</p>
+    <div class="plans">
+      <div class="plan"><h3>Free listing</h3><div class="p">₦0</div>
+        <ul><li>Dish photo, price and description</li><li>Address and map link</li><li>Appears in search and categories</li></ul>
+        <button class="btn ghost" id="planFree">List for free</button></div>
+      <div class="plan"><h3>Verified</h3><div class="p">₦5,000 <small>/ month</small></div>
+        <ul><li>Everything in Free</li><li>Verified badge</li><li>WhatsApp “Order or reserve” button</li><li>Monthly report of taps on your listing</li></ul>
+        <a class="btn" data-plan="Verified" href="#" target="_blank" rel="noopener">Get verified</a></div>
+      <div class="plan best"><h3>Sponsored</h3><div class="p">₦15,000 <small>/ week</small></div>
+        <ul><li>Everything in Verified</li><li>Pinned to the top of the list</li><li>“Sponsored” label and gold highlight</li><li>Limited to 3 spots at a time</li></ul>
+        <a class="btn" data-plan="Sponsored" href="#" target="_blank" rel="noopener">Book a sponsored spot</a></div>
+    </div>
+    <p style="font-size:.85rem;opacity:.8">Prices are in Nigerian naira. Payment is by bank transfer after we agree on your plan.</p>
+  </section>
+
+  <section class="panel" id="contact">
+    <h2 class="t">Contact us</h2>
+    <p>Questions, corrections, or a listing to remove? Message us on WhatsApp or email <a id="mailLink" href="#"></a>.</p>
+    <a class="btn" id="contactWa" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </section>
+
+  <section class="panel" id="privacy">
+    <h2 class="t">Privacy policy</h2>
+    <p>TasteSpot shows restaurant listings and lets visitors upvote dishes. This policy explains what we handle.</p>
+    <ul>
+      <li><strong>What restaurants give us:</strong> name, dish details, price, photo, address and WhatsApp number. This is shown publicly on the listing.</li>
+      <li><strong>What visitors give us:</strong> we do not ask visitors for an account or personal details. Votes and taps on contact buttons are counted so restaurants can see results.</li>
+      <li><strong>Cookies and storage:</strong> your browser may store small data on your device, such as which dishes you upvoted. If we add analytics or advertising later, we will update this page.</li>
+      <li><strong>Sharing:</strong> we do not sell personal data. When you tap WhatsApp or a map link, you leave TasteSpot and that service’s own policy applies.</li>
+      <li><strong>Removal:</strong> restaurants can ask us to edit or remove a listing at any time through the contact section above.</li>
+    </ul>
+  </section>
+</main>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal" role="dialog" aria-modal="true" aria-label="Showcase your restaurant">
+  <div class="modal-header"><h3>Showcase your restaurant</h3><button id="closeModalBtn" class="close-btn" aria-label="Close">&times;</button></div>
+  <form id="restaurantForm">
+    <label for="restName">Restaurant name</label>
+    <input type="text" id="restName" placeholder="e.g., Mama Put Kitchen" required />
+    <label for="dishName">Signature dish name</label>
+    <input type="text" id="dishName" placeholder="e.g., Smoky Jollof &amp; Grilled Chicken" required />
+    <label for="dishCategory">Category</label>
+    <select id="dishCategory" required>
+      <option value="Local">Local</option><option value="Grills">Grills &amp; BBQ</option>
+      <option value="Burgers">Burgers</option><option value="Seafood">Seafood</option>
+    </select>
+    <label for="dishPrice">Price (₦)</label>
+    <input type="number" id="dishPrice" placeholder="e.g., 4500" required />
+    <label for="dishDesc">Short description</label>
+    <textarea id="dishDesc" rows="3" placeholder="Tell foodies why this dish is special..." required></textarea>
+    <label for="restAddr">Address</label>
+    <input type="text" id="restAddr" placeholder="e.g., 12 Adetokunbo Ademola Crescent, Wuse 2, Abuja" required />
+    <label for="restWa">WhatsApp number</label>
+    <input type="tel" id="restWa" placeholder="e.g., 2348012345678" required />
+    <label for="dishImageFile">Dish photo (optional)</label>
+    <input type="file" id="dishImageFile" accept="image/*" />
+    <label for="dishImage">Or image URL (optional)</label>
+    <input type="url" id="dishImage" placeholder="https://example.com/photo.jpg" />
+    <button type="submit" class="btn full">Publish to showcase</button>
+    <p class="hint">New listings start on the free plan. Upgrade to Verified to show your WhatsApp button.</p>
+  </form>
+</div></div>
+
+<div class="modal-overlay" id="statsOverlay"><div class="modal stats" role="dialog" aria-modal="true" aria-label="Owner stats">
+  <div class="modal-header"><h3>Taps per restaurant</h3><button id="closeStatsBtn" class="close-btn" aria-label="Close">&times;</button></div>
+  <div id="statsBody"></div>
+  <p class="hint">Counts are for this browser session only. Saving them for everyone needs a database.</p>
+</div></div>
+
+<footer><div class="container">
+  <p>&copy; 2026 TasteSpot Food Showcase. Helping great restaurants get discovered.</p>
+  <p><a href="#advertise">Advertise</a> · <a href="#privacy">Privacy</a> · <a href="#contact">Contact</a></p>
+  <button id="openStatsBtn">Owner stats</button>
+</div></footer>
+
+<script>
+// ===== EDIT THESE =====
+const CONFIG = {
+  whatsapp: "2349013799772",        // your WhatsApp number, country code first, no + or spaces
+  email: "Tastespot23@gmail.com"  // your contact email
+};
+
+// plan: "free" | "verified" | "sponsored"  (change by editing here when a restaurant pays)
+let dishes = [
+  { id:1, restaurant:"Buka Republic", name:"Firewood Smoky Jollof & Turkey", category:"Local", price:5500, votes:0, voted:false, plan:"sponsored",
+    desc:"Authentic party-style smoky jollof served with peppered grilled turkey and sweet fried plantains.", address:"Wuse 2, Abuja", wa:"2349013799772", image:"images/jollof.jpg" },
+  { id:2, restaurant:"The Smoke Pit", name:"Honey Glazed BBQ Ribs", category:"Grills", price:9200, votes:0, voted:false, plan:"verified",
+    desc:"Slow-smoked pork ribs basted in spicy suya-honey glaze with roasted corn on the cob.", address:"Maitama, Abuja", wa:"2349013799772", image:"images/ribs.jpg" },
+  { id:3, restaurant:"Stack & Bite", name:"Double Smash Truffle Burger", category:"Burgers", price:6800, votes:0, voted:false, plan:"free",
+    desc:"Two crispy-edged beef patties, aged cheddar, caramelized onions, and house garlic aioli.", address:"Garki, Abuja", wa:"", image:"images/burger.jpg" },
+  { id:4, restaurant:"Ocean Basket Grill", name:"Garlic Butter Grilled Prawns", category:"Seafood", price:11500, votes:0, voted:false, plan:"free",
+    desc:"Jumbo tiger prawns chargrilled with lemon-herb butter, served alongside herbed rice.", address:"Jabi, Abuja", wa:"", image:"images/prawns.jpg" }
+];
+
+const $ = (id) => document.getElementById(id);
+let currentCategory = "all";
+const taps = {};
+const placeholders = { Local:["🍛","#f4a261"], Grills:["🍖","#e76f51"], Burgers:["🍔","#e9c46a"], Seafood:["🦐","#2a9d8f"] };
+
+function placeholderFor(c){
+  const p = placeholders[c] || ["🍽️","#adb5bd"];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="${p[1]}"/><text x="50%" y="54%" font-size="120" text-anchor="middle" dominant-baseline="middle">${p[0]}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function waLink(num, text){ return "https://wa.me/" + String(num).replace(/\D/g,"") + "?text=" + encodeURIComponent(text); }
+function mapLink(d){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.restaurant + " " + d.address); }
+
+function track(id, kind){
+  const d = dishes.find(x => x.id === id);
+  if (!d) return;
+  const t = taps[d.restaurant] || (taps[d.restaurant] = { whatsapp:0, map:0 });
+  t[kind]++;
+}
+
+function render(){
+  const q = $("searchInput").value.toLowerCase();
+  const rank = { sponsored:0, verified:1, free:1 };
+  const list = [...dishes]
+    .sort((a,b) => (rank[a.plan]-rank[b.plan]) || (b.votes - a.votes))
+    .filter(d => (currentCategory === "all" || d.category === currentCategory) &&
+      (d.name + " " + d.restaurant + " " + d.desc).toLowerCase().includes(q));
+
+  $("foodGrid").innerHTML = list.length ? list.map(d => {
+    const paid = d.plan !== "free" && d.wa;
+    return `<div class="card ${d.plan === "sponsored" ? "sponsored" : ""}">
+      ${d.plan === "sponsored" ? '<span class="ribbon">Sponsored</span>' : ""}
+      <img src="${esc(d.image || placeholderFor(d.category))}" alt="${esc(d.name)}" class="card-img" loading="lazy"
+           data-cat="${esc(d.category)}" onerror="this.onerror=null;this.src=placeholderFor(this.dataset.cat)" />
+      <div class="card-body">
+        <div class="card-meta"><strong>${esc(d.restaurant)} ${d.plan !== "free" ? '<span class="verified">✔ Verified</span>' : ""}</strong><span class="badge">${esc(d.category)}</span></div>
+        <h3 class="card-title">${esc(d.name)}</h3>
+        <p class="card-desc">${esc(d.desc)}</p>
+        <p class="addr">📍 ${esc(d.address)}</p>
+        <div class="actions">
+          ${paid ? `<a class="wa" target="_blank" rel="noopener" href="${waLink(d.wa, "Hi " + d.restaurant + ", I found you on TasteSpot and I’d like to order or reserve: " + d.name)}" onclick="track(${d.id},'whatsapp')">WhatsApp</a>` : ""}
+          <a target="_blank" rel="noopener" href="${mapLink(d)}" onclick="track(${d.id},'map')">Map</a>
+        </div>
+        <div class="card-footer">
+          <span class="price">₦${Number(d.price).toLocaleString()}</span>
+          <button class="upvote-btn ${d.voted ? "voted" : ""}" onclick="toggleVote(${d.id})">🔥 ${d.votes} Popular</button>
+        </div>
+      </div></div>`;
+  }).join("") : `<p class="empty">No dishes matched your search. Try another keyword.</p>`;
+}
+
+function toggleVote(id){
+  const d = dishes.find(x => x.id === id); if (!d) return;
+  d.voted = !d.voted; d.votes += d.voted ? 1 : -1; render();
+}
+
+document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelector(".filter-btn.active").classList.remove("active");
+  b.classList.add("active"); currentCategory = b.dataset.category; render();
+}));
+$("searchInput").addEventListener("input", render);
+
+function toggle(el, on){ el.classList.toggle("active", on); }
+$("openModalBtn").onclick = () => toggle($("modalOverlay"), true);
+$("planFree").onclick = () => toggle($("modalOverlay"), true);
+$("closeModalBtn").onclick = () => toggle($("modalOverlay"), false);
+$("modalOverlay").addEventListener("click", e => { if (e.target === $("modalOverlay")) toggle($("modalOverlay"), false); });
+$("closeStatsBtn").onclick = () => toggle($("statsOverlay"), false);
+$("statsOverlay").addEventListener("click", e => { if (e.target === $("statsOverlay")) toggle($("statsOverlay"), false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { toggle($("modalOverlay"), false); toggle($("statsOverlay"), false); } });
+
+$("openStatsBtn").onclick = () => {
+  const rows = Object.keys(taps).map(r => `<tr><td>${esc(r)}</td><td>${taps[r].whatsapp}</td><td>${taps[r].map}</td></tr>`).join("");
+  $("statsBody").innerHTML = rows
+    ? `<table><tr><th>Restaurant</th><th>WhatsApp</th><th>Map</th></tr>${rows}</table>`
+    : "<p>No taps yet. Tap a WhatsApp or Map button on a card and check again.</p>";
+  toggle($("statsOverlay"), true);
+};
+
+// Contact and plan links
+$("mailLink").textContent = CONFIG.email; $("mailLink").href = "mailto:" + CONFIG.email;
+$("contactWa").href = waLink(CONFIG.whatsapp, "Hi TasteSpot, I have a question.");
+document.querySelectorAll("[data-plan]").forEach(a => {
+  a.href = waLink(CONFIG.whatsapp, "Hi TasteSpot, I’d like the " + a.dataset.plan + " plan for my restaurant.");
+});
+
+$("restaurantForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const file = $("dishImageFile").files[0];
+  const url = $("dishImage").value.trim();
+  const finish = (img) => {
+    dishes.unshift({
+      id: Date.now(), restaurant: $("restName").value, name: $("dishName").value,
+      category: $("dishCategory").value, price: Number($("dishPrice").value),
+      votes: 0, voted: false, plan: "free", desc: $("dishDesc").value,
+      address: $("restAddr").value, wa: $("restWa").value, image: img
+    });
+    $("restaurantForm").reset(); toggle($("modalOverlay"), false); render();
+  };
+  if (file) { const r = new FileReader(); r.onload = () => finish(r.result); r.readAsDataURL(file); }
+  else finish(url);
+});
+
+render();
+</script>
+</body>
+</html>
